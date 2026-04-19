@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Corrosion Prevention – Electrochemical Methods</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f5f2eb;
+    color: #1a1a18;
+    line-height: 1.6;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: #1c1c1a;
+    color: #f5f2eb;
+    padding: 64px 48px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(-45deg, transparent, transparent 38px,
+      rgba(255,255,255,0.025) 38px, rgba(255,255,255,0.025) 39px);
+    pointer-events: none;
+  }
+  .hero-label {
+    display: inline-block;
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    background: rgba(232,124,62,0.15); color: #f0a060;
+    padding: 4px 14px; border-radius: 20px;
+    border: 1px solid rgba(232,124,62,0.25);
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(30px, 5vw, 50px);
+    line-height: 1.1; max-width: 540px; margin-bottom: 14px;
+  }
+  .hero h1 em { font-style: italic; color: #e87c3e; }
+  .hero p { font-size: 15px; color: rgba(245,242,235,0.6); max-width: 420px; }
+
+  /* ── SECTION SHELL ── */
+  .section { padding: 52px 48px; }
+  .section-label {
+    font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: #aaa; margin-bottom: 6px;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px; margin-bottom: 32px; line-height: 1.2;
+  }
+
+  /* ── CORROSION STEPS ── */
+  .bg-white { background: #fff; border-bottom: 1px solid #eae6dd; }
+  .steps {
+    display: flex; border: 1px solid #e8e4dc;
+    border-radius: 12px; overflow: hidden;
+  }
+  .step {
+    flex: 1; padding: 22px 14px; text-align: center;
+    border-right: 1px solid #e8e4dc;
+    position: relative;
+  }
+  .step:last-child { border-right: none; }
+  .step-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 500; margin: 0 auto 10px;
+  }
+  .step .icon { font-size: 24px; margin-bottom: 8px; }
+  .step h4 { font-size: 13px; font-weight: 500; margin-bottom: 4px; }
+  .step p { font-size: 11.5px; color: #777; line-height: 1.5; }
+  .s1 .step-num { background: #fff0e6; color: #c04a0a; }
+  .s2 .step-num { background: #fde8e8; color: #a82020; }
+  .s3 .step-num { background: #fbd4c0; color: #903510; }
+  .s4 .step-num { background: #f7b89a; color: #782c08; }
+
+  .step-arrow {
+    position: absolute; right: -9px; top: 50%;
+    transform: translateY(-50%) rotate(45deg);
+    width: 16px; height: 16px;
+    background: #fff;
+    border-right: 1px solid #e8e4dc;
+    border-top: 1px solid #e8e4dc;
+    z-index: 2;
+  }
+  .step:last-child .step-arrow { display: none; }
+
+  /* ── ELECTRON FLOW DIAGRAM ── */
+  .bg-dark { background: #1c1c1a; }
+  .bg-dark .section-label { color: rgba(245,242,235,0.4); }
+  .bg-dark .section-title { color: #f5f2eb; }
+
+  .eflow-svg { width: 100%; border-radius: 10px; display: block; }
+
+  @keyframes dash {
+    from { stroke-dashoffset: 60; }
+    to   { stroke-dashoffset: 0; }
+  }
+  .e-anim { stroke-dasharray: 6 4; animation: dash 1.8s linear infinite; }
+  .e-anim2 { animation-delay: 0.6s; }
+  .e-anim3 { animation-delay: 1.2s; }
+
+  /* ── METHODS GRID ── */
+  .bg-light { background: #f5f2eb; }
+  .methods-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+  }
+  .card {
+    background: #fff; border-radius: 14px;
+    border: 1px solid #e8e4dc; overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0,0,0,0.08); }
+  .card-head { padding: 20px 20px 14px; border-bottom: 1px solid #f0ece3; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; margin-bottom: 12px; }
+  .card-head h3 { font-family: 'DM Serif Display', serif; font-size: 19px; margin-bottom: 4px; }
+  .badge {
+    display: inline-block; font-size: 10px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 2px 10px; border-radius: 20px; margin-top: 4px;
+  }
+  .card-diagram { padding: 16px 20px 8px; }
+  .card-diagram svg { display: block; width: 100%; }
+  .card-body { padding: 12px 20px 20px; }
+  .card-body ul { list-style: none; }
+  .card-body li {
+    font-size: 12.5px; color: #555; padding: 5px 0;
+    border-bottom: 1px solid #f5f2eb;
+    display: flex; gap: 6px; line-height: 1.5;
+  }
+  .card-body li:last-child { border-bottom: none; }
+  .card-body li::before { content: '→'; color: #ccc; flex-shrink: 0; }
+  .outcome {
+    margin-top: 12px; padding: 8px 12px; border-radius: 8px;
+    font-size: 12px; font-weight: 500;
+  }
+
+  .m-blue .dot { background: #3a8bd4; }
+  .m-blue .card-head { background: #f0f6fd; }
+  .m-blue .badge { background: #ddeefa; color: #1a5f9a; }
+  .m-blue .outcome { background: #ddeefa; color: #1a5f9a; }
+
+  .m-green .dot { background: #4caf72; }
+  .m-green .card-head { background: #f0faf4; }
+  .m-green .badge { background: #d4f0e0; color: #1c6e3a; }
+  .m-green .outcome { background: #d4f0e0; color: #1c6e3a; }
+
+  .m-teal .dot { background: #2baaaa; }
+  .m-teal .card-head { background: #eef9f9; }
+  .m-teal .badge { background: #cff0f0; color: #126868; }
+  .m-teal .outcome { background: #cff0f0; color: #126868; }
+
+  /* ── RESULTS STRIP ── */
+  .bg-orange { background: #e87c3e; color: #fff; }
+  .bg-orange .section-title { color: #fff; }
+  .bg-orange .section-label { color: rgba(255,255,255,0.5); }
+  .results-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+  .result-card {
+    background: rgba(255,255,255,0.12); border-radius: 12px;
+    padding: 22px 20px; text-align: center;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .result-card .big {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px; margin-bottom: 8px;
+  }
+  .result-card p { font-size: 13px; opacity: 0.88; line-height: 1.5; }
+
+  /* ── CALCULATOR SECTION ── */
+  .bg-calc { background: #1c1c1a; }
+  .bg-calc .section-label { color: rgba(245,242,235,0.4); }
+  .bg-calc .section-title { color: #f5f2eb; }
+
+  .calc-container {
+    background: #252523;
+    border: 1px solid #333330;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .calc-inner { padding: 32px; }
+
+  .calc-field-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .calc-field { display: flex; flex-direction: column; gap: 7px; }
+
+  .calc-field label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(245,242,235,0.45);
+    font-weight: 500;
+  }
+
+  .calc-field select,
+  .calc-field input[type="number"] {
+    background: #1a1a18;
+    border: 1px solid #333330;
+    border-radius: 8px;
+    color: #f5f2eb;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    padding: 10px 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+
+  .calc-field select:focus,
+  .calc-field input[type="number"]:focus {
+    border-color: #e87c3e;
+  }
+
+  .calc-field select option { background: #1a1a18; }
+
+  .slider-block { margin-bottom: 20px; }
+
+  .slider-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .slider-label-row .slbl {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(245,242,235,0.45);
+    font-weight: 500;
+  }
+
+  .slider-label-row .sval {
+    font-size: 14px;
+    font-weight: 500;
+    color: #e87c3e;
+    min-width: 70px;
+    text-align: right;
+  }
+
+  .calc-slider {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 4px;
+    border-radius: 2px;
+    background: #333330;
+    outline: none;
+  }
+
+  .calc-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: #e87c3e;
+    cursor: pointer;
+    border: 2px solid #1c1c1a;
+    transition: transform 0.15s;
+  }
+
+  .calc-slider::-webkit-slider-thumb:hover { transform: scale(1.2); }
+  .calc-slider::-moz-range-thumb {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: #e87c3e;
+    cursor: pointer;
+    border: 2px solid #1c1c1a;
+  }
+
+  .calc-divider {
+    border: none;
+    border-top: 1px solid #333330;
+    margin: 24px 0;
+  }
+
+  .calc-btn {
+    width: 100%;
+    padding: 14px;
+    background: #e87c3e;
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 4px;
+  }
+
+  .calc-btn:hover { background: #d06a2c; transform: translateY(-1px); }
+  .calc-btn:active { transform: translateY(0); }
+
+  /* Results */
+  .calc-results {
+    display: none;
+    background: #1a1a18;
+    border-top: 1px solid #333330;
+    padding: 32px;
+    animation: fadeUp 0.4s ease;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .risk-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 12px;
+  }
+
+  .risk-header .risk-lbl {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(245,242,235,0.4);
+  }
+
+  .risk-score-val {
+    font-family: 'DM Serif Display', serif;
+    font-size: 42px;
+    line-height: 1;
+  }
+
+  .risk-severity {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  .bar-track {
+    background: #2a2a28;
+    border-radius: 6px;
+    height: 10px;
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+
+  .bar-fill {
+    height: 10px;
+    border-radius: 6px;
+    width: 0%;
+    transition: width 0.7s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .metric-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .metric-box {
+    background: #252523;
+    border: 1px solid #333330;
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+
+  .metric-box .m-lbl {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(245,242,235,0.35);
+    margin-bottom: 6px;
+  }
+
+  .metric-box .m-val {
+    font-size: 18px;
+    font-weight: 500;
+    color: #f5f2eb;
+  }
+
+  .rec-panel {
+    border-radius: 12px;
+    border: 1px solid;
+    overflow: hidden;
+  }
+
+  .rec-panel-head {
+    padding: 14px 18px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .rec-panel-head .rec-tag {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 4px;
+    opacity: 0.7;
+  }
+
+  .rec-panel-head .rec-method {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+  }
+
+  .rec-panel-body {
+    padding: 14px 18px;
+  }
+
+  .rec-panel-body ul { list-style: none; }
+
+  .rec-panel-body li {
+    font-size: 13px;
+    line-height: 1.6;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    gap: 10px;
+    color: rgba(245,242,235,0.75);
+  }
+
+  .rec-panel-body li:last-child { border-bottom: none; }
+  .rec-panel-body li::before { content: '→'; opacity: 0.4; flex-shrink: 0; }
+
+  /* low / medium / high themes */
+  .theme-low .rec-panel  { border-color: rgba(76,175,114,0.3); background: rgba(76,175,114,0.07); }
+  .theme-low .rec-panel-head { background: rgba(76,175,114,0.1); }
+  .theme-low .rec-method { color: #7fdfaa; }
+  .theme-low .rec-tag    { color: #7fdfaa; }
+  .theme-low .risk-score-val { color: #7fdfaa; }
+  .theme-low .risk-severity  { color: #7fdfaa; }
+  .theme-low .bar-fill       { background: #4caf72; }
+
+  .theme-mid .rec-panel  { border-color: rgba(232,160,48,0.3); background: rgba(232,160,48,0.07); }
+  .theme-mid .rec-panel-head { background: rgba(232,160,48,0.1); }
+  .theme-mid .rec-method { color: #f0c060; }
+  .theme-mid .rec-tag    { color: #f0c060; }
+  .theme-mid .risk-score-val { color: #f0c060; }
+  .theme-mid .risk-severity  { color: #f0c060; }
+  .theme-mid .bar-fill       { background: #e8a030; }
+
+  .theme-high .rec-panel  { border-color: rgba(220,70,70,0.3); background: rgba(220,70,70,0.07); }
+  .theme-high .rec-panel-head { background: rgba(220,70,70,0.1); }
+  .theme-high .rec-method { color: #f08080; }
+  .theme-high .rec-tag    { color: #f08080; }
+  .theme-high .risk-score-val { color: #f08080; }
+  .theme-high .risk-severity  { color: #f08080; }
+  .theme-high .bar-fill       { background: #dc4646; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #1c1c1a; color: rgba(245,242,235,0.4);
+    text-align: center; padding: 20px;
+    font-size: 12px; letter-spacing: 0.04em;
+  }
+
+  @media (max-width: 680px) {
+    .hero, .section { padding: 40px 24px; }
+    .steps { flex-direction: column; }
+    .step-arrow { display: none; }
+    .methods-grid, .results-grid { grid-template-columns: 1fr; }
+    .calc-field-grid { grid-template-columns: 1fr; }
+    .metric-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="hero-label">Industrial Chemistry</div>
+  <h1>Stopping <em>corrosion</em><br>before it starts</h1>
+  <p>Electrochemical methods that protect metals, extend infrastructure life, and keep industries running safely.</p>
+</div>
+
+<!-- ══ CORROSION PROCESS ══ -->
+<div class="section bg-white">
+  <div class="section-label">The Problem</div>
+  <div class="section-title">How corrosion damages metal</div>
+  <div class="steps">
+    <div class="step s1">
+      <div class="step-num">1</div>
+      <div class="icon">🔩</div>
+      <h4>Metal Exposed</h4>
+      <p>Surface contacts moisture and oxygen from environment</p>
+      <div class="step-arrow"></div>
+    </div>
+    <div class="step s2">
+      <div class="step-num">2</div>
+      <div class="icon">⚗️</div>
+      <h4>Reaction Starts</h4>
+      <p>An electrochemical cell forms on the metal surface</p>
+      <div class="step-arrow"></div>
+    </div>
+    <div class="step s3">
+      <div class="step-num">3</div>
+      <div class="icon">⚡</div>
+      <h4>Oxidation at Anode</h4>
+      <p>Metal loses electrons — Fe → Fe²⁺ + 2e⁻</p>
+      <div class="step-arrow"></div>
+    </div>
+    <div class="step s4">
+      <div class="step-num">4</div>
+      <div class="icon">💀</div>
+      <h4>Metal Loss</h4>
+      <p>Rust forms, structure weakens, failure risk rises</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ELECTRON FLOW DIAGRAM ══ -->
+<div class="section bg-dark">
+  <div class="section-label">Electrochemistry</div>
+  <div class="section-title">How a corrosion cell works</div>
+  <svg class="eflow-svg" viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg">
+    <rect x="40" y="50" width="560" height="110" rx="10" fill="#1a2a20" stroke="#2a4a30" stroke-width="1"/>
+    <text x="320" y="95" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="#3a6a40" letter-spacing="0.1em">ELECTROLYTE  (water / soil / moisture)</text>
+    <rect x="60" y="35" width="130" height="90" rx="8" fill="#2a1408" stroke="#e87c3e" stroke-width="1.5"/>
+    <text x="125" y="74" text-anchor="middle" font-family="DM Serif Display,serif" font-size="20" fill="#e87c3e">Fe</text>
+    <text x="125" y="93" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#c06030">Fe → Fe²⁺ + 2e⁻</text>
+    <text x="125" y="110" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#805030">Oxidation (loss of e⁻)</text>
+    <text x="125" y="22" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#e87c3e" letter-spacing="0.12em">ANODE</text>
+    <rect x="450" y="35" width="130" height="90" rx="8" fill="#081828" stroke="#3a8bd4" stroke-width="1.5"/>
+    <text x="515" y="74" text-anchor="middle" font-family="DM Serif Display,serif" font-size="20" fill="#3a8bd4">O₂</text>
+    <text x="515" y="93" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#3070b4">O₂ + 2H₂O + 4e⁻ → 4OH⁻</text>
+    <text x="515" y="110" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#306090">Reduction (gain of e⁻)</text>
+    <text x="515" y="22" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#3a8bd4" letter-spacing="0.12em">CATHODE</text>
+    <path class="e-anim"  d="M190 65 Q320 30 450 65" fill="none" stroke="#ffb347" stroke-width="1.5"/>
+    <path class="e-anim e-anim2" d="M190 80 Q320 45 450 80" fill="none" stroke="#ffb347" stroke-width="1.5"/>
+    <path class="e-anim e-anim3" d="M190 95 Q320 60 450 95" fill="none" stroke="#ffb347" stroke-width="1.5"/>
+    <text x="320" y="42" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" fill="#ffb347">e⁻ electron flow →</text>
+    <path d="M450 140 Q320 155 190 140" fill="none" stroke="#5abf7a" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#arrowg)"/>
+    <text x="320" y="175" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="#3a8a50">Ion flow (OH⁻, Fe²⁺) through electrolyte</text>
+    <defs>
+      <marker id="arrowg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="#5abf7a" stroke-width="1.5" stroke-linecap="round"/>
+      </marker>
+    </defs>
+  </svg>
+</div>
+
+<!-- ══ THREE METHODS ══ -->
+<div class="section bg-light">
+  <div class="section-label">The Solution</div>
+  <div class="section-title">Electrochemical protection methods</div>
+  <div class="methods-grid">
+
+    <div class="card m-blue">
+      <div class="card-head">
+        <div class="dot"></div>
+        <h3>Cathodic Protection</h3>
+        <span class="badge">Method A</span>
+      </div>
+      <div class="card-diagram">
+        <svg viewBox="0 0 220 110" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="60" width="220" height="50" fill="#1a2010" rx="4"/>
+          <text x="110" y="98" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#4a6030">SOIL / ELECTROLYTE</text>
+          <rect x="80" y="40" width="90" height="40" rx="6" fill="#1a3a5a" stroke="#3a8bd4" stroke-width="1.5"/>
+          <text x="125" y="58" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#3a8bd4" font-weight="500">Steel Pipe</text>
+          <text x="125" y="72" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#608ab4">Cathode ✓</text>
+          <rect x="14" y="44" width="52" height="32" rx="6" fill="#3a2a08" stroke="#e8a030" stroke-width="1.5"/>
+          <text x="40" y="60" text-anchor="middle" font-family="DM Serif Display,serif" font-size="13" fill="#e8a030">Zn</text>
+          <text x="40" y="73" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#a07030">Anode (sacrificed)</text>
+          <line x1="66" y1="55" x2="80" y2="55" stroke="#ffb347" stroke-width="1.5"/>
+          <text x="73" y="50" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#ffb347">e⁻</text>
+          <text x="40" y="36" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#e8a030">Sacrificial</text>
+          <text x="125" y="32" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#3a8bd4">Protected</text>
+        </svg>
+      </div>
+      <div class="card-body">
+        <ul>
+          <li>Attach a more reactive metal (Zn or Mg)</li>
+          <li>Sacrificial metal acts as anode — corrodes instead</li>
+          <li>Main structure becomes the cathode</li>
+          <li>Used on pipelines, ship hulls, offshore rigs</li>
+        </ul>
+        <div class="outcome">✔ Prevents oxidation of main structure</div>
+      </div>
+    </div>
+
+    <div class="card m-green">
+      <div class="card-head">
+        <div class="dot"></div>
+        <h3>Anodic Protection</h3>
+        <span class="badge">Method B</span>
+      </div>
+      <div class="card-diagram">
+        <svg viewBox="0 0 220 110" xmlns="http://www.w3.org/2000/svg">
+          <rect x="80" y="6" width="60" height="28" rx="6" fill="#0e1e10" stroke="#4caf72" stroke-width="1.2"/>
+          <text x="110" y="18" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#4caf72">DC Power</text>
+          <text x="110" y="28" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#4caf72">+ −</text>
+          <line x1="90" y1="34" x2="70" y2="54" stroke="#4caf72" stroke-width="1.2"/>
+          <line x1="130" y1="34" x2="150" y2="54" stroke="#4caf72" stroke-width="1.2"/>
+          <rect x="55" y="54" width="110" height="44" rx="8" fill="#0e1e14" stroke="#4caf72" stroke-width="1.5"/>
+          <text x="110" y="73" text-anchor="middle" font-family="DM Serif Display,serif" font-size="13" fill="#4caf72">Metal Tank</text>
+          <rect x="55" y="90" width="110" height="8" rx="4" fill="#2a6040" opacity="0.8"/>
+          <text x="110" y="98" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="7.5" fill="#7adf9a">Passive oxide layer formed</text>
+        </svg>
+      </div>
+      <div class="card-body">
+        <ul>
+          <li>External voltage applied to the metal</li>
+          <li>Shifts electrode potential into passive range</li>
+          <li>A protective oxide layer forms on surface</li>
+          <li>Used in chemical storage tanks, reactors</li>
+        </ul>
+        <div class="outcome">✔ Passive layer blocks further corrosion</div>
+      </div>
+    </div>
+
+    <div class="card m-teal">
+      <div class="card-head">
+        <div class="dot"></div>
+        <h3>Electroplating</h3>
+        <span class="badge">Method C</span>
+      </div>
+      <div class="card-diagram">
+        <svg viewBox="0 0 220 110" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="30" width="180" height="70" rx="8" fill="#081820" stroke="#2baaaa" stroke-width="1"/>
+          <text x="110" y="90" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#2baaaa" opacity="0.6">Metal salt solution (electrolyte)</text>
+          <rect x="34" y="36" width="44" height="50" rx="6" fill="#0a2a2a" stroke="#2baaaa" stroke-width="1.5"/>
+          <text x="56" y="60" text-anchor="middle" font-family="DM Serif Display,serif" font-size="13" fill="#2baaaa">Zn</text>
+          <text x="56" y="75" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="7.5" fill="#2baaaa">Anode</text>
+          <rect x="142" y="36" width="44" height="50" rx="6" fill="#0a1828" stroke="#3a8bd4" stroke-width="1.5"/>
+          <text x="164" y="58" text-anchor="middle" font-family="DM Serif Display,serif" font-size="11" fill="#3a8bd4">Steel</text>
+          <text x="164" y="72" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="7.5" fill="#3a8bd4">Cathode</text>
+          <rect x="142" y="36" width="5" height="50" rx="2" fill="#2baaaa" opacity="0.8"/>
+          <text x="138" y="28" text-anchor="end" font-family="DM Sans,sans-serif" font-size="8" fill="#2baaaa">← Zn coat</text>
+          <path d="M80 60 Q110 50 138 60" fill="none" stroke="#2baaaa" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arrowt)"/>
+          <text x="110" y="48" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#2baaaa">Zn²⁺ ions →</text>
+          <defs>
+            <marker id="arrowt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M2 1L8 5L2 9" fill="none" stroke="#2baaaa" stroke-width="1.5" stroke-linecap="round"/>
+            </marker>
+          </defs>
+          <line x1="56" y1="36" x2="56" y2="14" stroke="#2baaaa" stroke-width="1" stroke-dasharray="3 2"/>
+          <line x1="164" y1="36" x2="164" y2="14" stroke="#2baaaa" stroke-width="1" stroke-dasharray="3 2"/>
+          <line x1="56" y1="14" x2="164" y2="14" stroke="#2baaaa" stroke-width="1" stroke-dasharray="3 2"/>
+          <text x="110" y="11" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#2baaaa">DC Source</text>
+        </svg>
+      </div>
+      <div class="card-body">
+        <ul>
+          <li>Object submerged in metal-salt electrolyte</li>
+          <li>Current deposits thin protective metal coat</li>
+          <li>Blocks air, moisture contact with base metal</li>
+          <li>Used on car parts, cutlery, electronics, taps</li>
+        </ul>
+        <div class="outcome">✔ Physical barrier — no contact, no corrosion</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ COMPARISON TABLE ══ -->
+<div class="section bg-white">
+  <div class="section-label">Quick Reference</div>
+  <div class="section-title">Method comparison</div>
+  <table style="width:100%;border-collapse:collapse;font-size:13px;">
+    <thead>
+      <tr style="background:#f5f2eb;">
+        <th style="padding:12px 16px;text-align:left;font-weight:500;border-bottom:2px solid #e8e4dc;">Method</th>
+        <th style="padding:12px 16px;text-align:left;font-weight:500;border-bottom:2px solid #e8e4dc;">Principle</th>
+        <th style="padding:12px 16px;text-align:left;font-weight:500;border-bottom:2px solid #e8e4dc;">Key Material</th>
+        <th style="padding:12px 16px;text-align:left;font-weight:500;border-bottom:2px solid #e8e4dc;">Application</th>
+        <th style="padding:12px 16px;text-align:left;font-weight:500;border-bottom:2px solid #e8e4dc;">Cost</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="border-bottom:1px solid #eae6dd;">
+        <td style="padding:12px 16px;"><span style="display:inline-block;width:8px;height:8px;background:#3a8bd4;border-radius:50%;margin-right:8px;"></span><strong>Cathodic</strong></td>
+        <td style="padding:12px 16px;color:#555;">Sacrificial anode</td>
+        <td style="padding:12px 16px;color:#555;">Zinc, Magnesium</td>
+        <td style="padding:12px 16px;color:#555;">Pipelines, ships, rigs</td>
+        <td style="padding:12px 16px;"><span style="color:#4caf72;">Low</span></td>
+      </tr>
+      <tr style="border-bottom:1px solid #eae6dd;background:#fafaf8;">
+        <td style="padding:12px 16px;"><span style="display:inline-block;width:8px;height:8px;background:#4caf72;border-radius:50%;margin-right:8px;"></span><strong>Anodic</strong></td>
+        <td style="padding:12px 16px;color:#555;">Passive oxide layer</td>
+        <td style="padding:12px 16px;color:#555;">External DC voltage</td>
+        <td style="padding:12px 16px;color:#555;">Chemical tanks, reactors</td>
+        <td style="padding:12px 16px;"><span style="color:#e87c3e;">Medium</span></td>
+      </tr>
+      <tr>
+        <td style="padding:12px 16px;"><span style="display:inline-block;width:8px;height:8px;background:#2baaaa;border-radius:50%;margin-right:8px;"></span><strong>Electroplating</strong></td>
+        <td style="padding:12px 16px;color:#555;">Physical barrier</td>
+        <td style="padding:12px 16px;color:#555;">Zinc, Chrome, Nickel</td>
+        <td style="padding:12px 16px;color:#555;">Car parts, cutlery, taps</td>
+        <td style="padding:12px 16px;"><span style="color:#e87c3e;">Medium</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ══ RESULTS ══ -->
+<div class="section bg-orange">
+  <div class="section-label">Why It Matters</div>
+  <div class="section-title">Impact of corrosion prevention</div>
+  <div class="results-grid">
+    <div class="result-card">
+      <div class="big">2×</div>
+      <p>Longer metal lifespan with active electrochemical protection applied</p>
+    </div>
+    <div class="result-card">
+      <div class="big">↓ Cost</div>
+      <p>Significantly reduced maintenance and replacement costs in industry</p>
+    </div>
+    <div class="result-card">
+      <div class="big">✓ Safe</div>
+      <p>Prevents structural failures in bridges, pipelines, and marine vessels</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ APPLICATIONS ══ -->
+<div class="section bg-light">
+  <div class="section-label">Real-World Use</div>
+  <div class="section-title">Applications of corrosion prevention techniques</div>
+  <div class="methods-grid">
+    <div class="card">
+      <div class="card-head"><h3>Marine Structures</h3></div>
+      <div class="card-body">
+        <ul>
+          <li>Used in ships, offshore platforms, and harbors</li>
+          <li>Protects steel from chloride-rich seawater</li>
+          <li>Prevents failure due to waves, tides, and microbes</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Reinforced Concrete</h3></div>
+      <div class="card-body">
+        <ul>
+          <li>Protects steel rebars inside concrete structures</li>
+          <li>Used in bridges, coastal buildings, and dams</li>
+          <li>Increases durability and structural life</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Oil &amp; Gas Pipelines</h3></div>
+      <div class="card-body">
+        <ul>
+          <li>Cathodic protection used in underground pipelines</li>
+          <li>Works in soil and water environments</li>
+          <li>Prevents leakage and environmental hazards</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Sacrificial Anode Systems</h3></div>
+      <div class="card-body">
+        <ul>
+          <li>Uses Zn, Mg, or Al alloys as sacrificial metals</li>
+          <li>Common in ships, cables, and submerged equipment</li>
+          <li>Simple, low-cost, and easy to install</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Impressed Current Systems</h3></div>
+      <div class="card-body">
+        <ul>
+          <li>External power supply controls protection current</li>
+          <li>Used in large tanks, reactors, and storage systems</li>
+          <li>Provides long-term and adjustable protection</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Multi-Environment Protection</h3></div>
+      <div class="card-body">
+        <ul>
+          <li>Applicable in marine, soil, water, and concrete</li>
+          <li>Works even if other coatings fail</li>
+          <li>Ensures safety and reduces maintenance cost</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CORROSION RISK CALCULATOR ══ -->
+<div class="section bg-calc">
+  <div class="section-label">Interactive Tool</div>
+  <div class="section-title">Corrosion risk calculator</div>
+
+  <div class="calc-container">
+    <div class="calc-inner">
+
+      <div class="calc-field-grid">
+        <div class="calc-field">
+          <label>Metal type</label>
+          <select id="c-metal">
+            <option value="steel">Carbon steel</option>
+            <option value="stainless">Stainless steel</option>
+            <option value="aluminum">Aluminium</option>
+            <option value="copper">Copper</option>
+            <option value="cast_iron">Cast iron</option>
+          </select>
+        </div>
+        <div class="calc-field">
+          <label>Environment</label>
+          <select id="c-env">
+            <option value="seawater">Seawater</option>
+            <option value="soil">Buried in soil</option>
+            <option value="freshwater">Freshwater</option>
+            <option value="atmosphere">Atmosphere</option>
+            <option value="acid">Acidic / industrial</option>
+          </select>
+        </div>
+        <div class="calc-field">
+          <label>Oxygen level</label>
+          <select id="c-oxygen">
+            <option value="high">High (well aerated)</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low (stagnant)</option>
+          </select>
+        </div>
+        <div class="calc-field">
+          <label>pH of environment</label>
+          <input type="number" id="c-ph" value="7" min="0" max="14" step="0.5">
+        </div>
+      </div>
+
+      <div class="slider-block">
+        <div class="slider-label-row">
+          <span class="slbl">Temperature</span>
+          <span class="sval" id="temp-display">25 °C</span>
+        </div>
+        <input type="range" class="calc-slider" id="c-temp" min="0" max="100" value="25" step="1">
+      </div>
+
+      <div class="slider-block">
+        <div class="slider-label-row">
+          <span class="slbl">Expected service life</span>
+          <span class="sval" id="life-display">10 years</span>
+        </div>
+        <input type="range" class="calc-slider" id="c-life" min="1" max="50" value="10" step="1">
+      </div>
+
+      <hr class="calc-divider">
+      <button class="calc-btn" onclick="runCalc()">Calculate corrosion risk</button>
+    </div>
+
+    <!-- Results panel -->
+    <div class="calc-results" id="calc-results">
+      <div class="risk-header">
+        <div>
+          <div class="risk-lbl">Corrosion risk score</div>
+          <div class="risk-score-val" id="r-score">—</div>
+          <div class="risk-severity" id="r-sev">—</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="risk-lbl" style="margin-bottom:4px;">Out of 100</div>
+          <div style="font-size:13px;color:rgba(245,242,235,0.5);max-width:180px;line-height:1.5;" id="r-desc">—</div>
+        </div>
+      </div>
+
+      <div class="bar-track">
+        <div class="bar-fill" id="r-bar"></div>
+      </div>
+
+      <div class="metric-row">
+        <div class="metric-box">
+          <div class="m-lbl">Corrosion rate</div>
+          <div class="m-val" id="r-rate">—</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-lbl">Total metal loss</div>
+          <div class="m-val" id="r-loss">—</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-lbl">Protection priority</div>
+          <div class="m-val" id="r-pri">—</div>
+        </div>
+      </div>
+
+      <div class="rec-panel" id="r-panel">
+        <div class="rec-panel-head">
+          <div class="rec-tag">Recommended method</div>
+          <div class="rec-method" id="r-method">—</div>
+        </div>
+        <div class="rec-panel-body">
+          <ul id="r-tips"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Corrosion Prevention · Electrochemical Methods · Industrial Chemistry
+</footer>
+
+<script>
+  const tempSlider = document.getElementById('c-temp');
+  const lifeSlider = document.getElementById('c-life');
+
+  tempSlider.addEventListener('input', () => {
+    document.getElementById('temp-display').textContent = tempSlider.value + ' °C';
+  });
+  lifeSlider.addEventListener('input', () => {
+    document.getElementById('life-display').textContent = lifeSlider.value + ' years';
+  });
+
+  function runCalc() {
+    const metal   = document.getElementById('c-metal').value;
+    const env     = document.getElementById('c-env').value;
+    const oxygen  = document.getElementById('c-oxygen').value;
+    const ph      = parseFloat(document.getElementById('c-ph').value);
+    const temp    = parseInt(tempSlider.value);
+    const life    = parseInt(lifeSlider.value);
+
+    const metalBase  = { steel: 1.0, cast_iron: 1.2, aluminum: 0.3, copper: 0.25, stainless: 0.15 };
+    const envMult    = { seawater: 2.4, soil: 1.6, freshwater: 1.1, atmosphere: 0.8, acid: 3.0 };
+    const oxyMult    = { high: 1.5, medium: 1.0, low: 0.6 };
+
+    let phMult = 1.0;
+    if      (ph < 4)  phMult = 2.5;
+    else if (ph < 6)  phMult = 1.6;
+    else if (ph < 8)  phMult = 1.0;
+    else if (ph < 10) phMult = 1.2;
+    else              phMult = 1.8;
+
+    const tempMult  = 1 + (temp - 20) * 0.015;
+    const baseRate  = metalBase[metal] * envMult[env] * oxyMult[oxygen] * phMult * Math.max(0.5, tempMult);
+    const totalLoss = (baseRate * life).toFixed(1);
+    const riskRaw   = Math.min(100, Math.round(baseRate * 18));
+
+    let theme, severity, priority, desc, method, tips;
+
+    if (riskRaw < 25) {
+      theme    = 'theme-low';
+      severity = 'Low risk';
+      priority = 'Routine';
+      desc     = 'Standard coating is likely sufficient for this environment.';
+      method   = 'Electroplating';
+      tips = [
+        'Apply a zinc or chrome electroplated barrier coating',
+        'Periodic visual inspection every 2–3 years is sufficient',
+        'Ideal for atmospheric or freshwater service conditions',
+        'Reapply or touch up coating every 5–10 years'
+      ];
+    } else if (riskRaw < 55) {
+      theme    = 'theme-mid';
+      severity = 'Moderate risk';
+      priority = 'Active';
+      desc     = 'Active electrochemical protection is recommended alongside coatings.';
+      method   = 'Cathodic Protection — sacrificial anode';
+      tips = [
+        'Attach zinc or magnesium sacrificial anodes to the structure',
+        'Inspect and replace anodes every 3–7 years',
+        'Cost-effective for pipelines, ship hulls, and buried structures',
+        'Combine with a protective coating for optimal performance'
+      ];
+    } else {
+      theme    = 'theme-high';
+      severity = 'High risk';
+      priority = 'Urgent';
+      desc     = 'Aggressive environment — impressed current system and possible redesign needed.';
+      method   = 'Impressed Current Cathodic Protection';
+      tips = [
+        'Install an external DC power supply for active current control',
+        'Monitor and adjust output current regularly via rectifier',
+        'Consider anodic passivation for aggressive chemical environments',
+        'Evaluate upgrading to a higher-grade corrosion-resistant alloy'
+      ];
+    }
+
+    // Inject values
+    document.getElementById('r-score').textContent = riskRaw + ' / 100';
+    document.getElementById('r-sev').textContent   = severity;
+    document.getElementById('r-desc').textContent  = desc;
+    document.getElementById('r-rate').textContent  = baseRate.toFixed(2) + ' mm/yr';
+    document.getElementById('r-loss').textContent  = totalLoss + ' mm';
+    document.getElementById('r-pri').textContent   = priority;
+    document.getElementById('r-method').textContent = method;
+
+    const ul = document.getElementById('r-tips');
+    ul.innerHTML = '';
+    tips.forEach(t => {
+      const li = document.createElement('li');
+      li.textContent = t;
+      ul.appendChild(li);
+    });
+
+    // Bar
+    const bar = document.getElementById('r-bar');
+    bar.style.width = '0%';
+    setTimeout(() => { bar.style.width = riskRaw + '%'; }, 60);
+
+    // Theme
+    const results = document.getElementById('calc-results');
+    results.className = 'calc-results ' + theme;
+    results.style.display = 'block';
+
+    // Scroll to results
+    setTimeout(() => {
+      results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+  }
+</script>
+
+</body>
+</html>
